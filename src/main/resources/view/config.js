@@ -6,14 +6,27 @@ export const modules = [
   ToggleModule
 ];
 
+// Initial state: default to 'THIN' so grid is visible on launch
+let currentGrid = 'THIN';
+ToggleModule.toggles['gridThin'] = true;
+ToggleModule.toggles['gridThick'] = false;
+
 export const options = [
-  ToggleModule.defineToggle({
-    toggle: 'grid',
+  {
     title: 'GRID',
-    values: {
-      'ON': true,
-      'OFF': false
+    get: function () {
+      return currentGrid;
     },
-    default: false
-  })
+    set: function (val) {
+      currentGrid = val;
+      ToggleModule.toggles['gridThin'] = (val === 'THIN');
+      ToggleModule.toggles['gridThick'] = (val === 'THICK');
+      ToggleModule.refreshContent();
+    },
+    values: {
+      'THICK': 'THICK',
+      'THIN': 'THIN',
+      'OFF': 'OFF'
+    }
+  }
 ];

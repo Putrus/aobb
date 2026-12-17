@@ -5,6 +5,7 @@ import com.codingame.gameengine.core.AbstractPlayer.TimeoutException;
 import com.codingame.gameengine.core.AbstractReferee;
 import com.codingame.gameengine.core.MultiplayerGameManager;
 import com.codingame.gameengine.module.entities.GraphicEntityModule;
+import com.codingame.gameengine.module.entities.ScaleMode;
 import com.codingame.gameengine.module.entities.Sprite;
 import com.codingame.gameengine.module.toggle.ToggleModule;
 import com.google.inject.Inject;
@@ -44,15 +45,23 @@ public class Referee extends AbstractReferee {
     }
 
     private void drawBackground() {
-        gameManager.getLeagueLevel();
         graphicEntityModule.createSprite()
                 .setImage("backgrounds/colosseum.png")
+                .setScaleMode(ScaleMode.NEAREST)
                 .setScale(2.0);
 
-        Sprite grid = graphicEntityModule.createSprite()
-                .setImage("grid/grid.png")
+        // Thin grid: active only when toggle 'gridThin' is true
+        Sprite thinGrid = graphicEntityModule.createSprite()
+                .setImage("grid/thin.png")
+                .setScaleMode(ScaleMode.NEAREST)
                 .setScale(2.0);
+        toggleModule.displayOnToggleState(thinGrid, "gridThin", true);
 
-        toggleModule.displayOnToggleState(grid, "grid", true);
+        // Thick grid: active only when toggle 'gridThick' is true
+        Sprite thickGrid = graphicEntityModule.createSprite()
+                .setImage("grid/thick.png")
+                .setScaleMode(ScaleMode.NEAREST)
+                .setScale(2.0);
+        toggleModule.displayOnToggleState(thickGrid, "gridThick", true);
     }
 }
