@@ -23,12 +23,12 @@ public class Referee extends AbstractReferee {
         for (int i = 0; i < gameManager.getPlayerCount(); ++i) {
             gameManager.getPlayer(i).sendInputLine("Init");
         }
-
         drawBackground();
     }
 
     @Override
     public void gameTurn(int turn) {
+        addPhaseTooltip(turn);
         for (Player player : gameManager.getActivePlayers()) {
             player.sendInputLine("input");
             player.execute();
@@ -63,5 +63,17 @@ public class Referee extends AbstractReferee {
                 .setScaleMode(ScaleMode.NEAREST)
                 .setScale(2.0);
         toggleModule.displayOnToggleState(thickGrid, "gridThick", true);
+    }
+
+    private void addPhaseTooltip(int turn) {
+        for (Phase phase : Phase.values()) {
+            if (phase.isStartingAt(turn)) {
+                gameManager.addTooltip(gameManager.getPlayer(0), phase.getDisplayName());
+            }
+        }
+    }
+
+    private Phase getPhase(int turn) {
+        return Phase.fromTurn(turn);
     }
 }
