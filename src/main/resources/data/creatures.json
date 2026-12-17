@@ -5,12 +5,12 @@
       "id": "rookie",
       "name": "Rookie",
       "level": 1,
-      "attack": 15,
-      "defense": 10,
+      "attack": 3,
+      "defense": 5,
       "damage": 2,
-      "health": 120,
+      "health": 6,
       "speed": 4,
-      "cost": 60,
+      "cost": 50,
       "special": {},
       "sprite": {
         "size": {
