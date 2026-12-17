@@ -1,0 +1,37 @@
+
+{
+  "creatures": [
+    {
+      "id": "rookie",
+      "name": "Rookie",
+      "level": 1,
+      "attack": 15,
+      "defense": 10,
+      "damage": 2,
+      "health": 120,
+      "speed": 4,
+      "cost": 60,
+      "special": {},
+      "sprite": {
+        "size": {
+          "width": 128,
+          "height": 128
+        },
+        "offset": {
+          "x": -4,
+          "y": -12
+        }
+      },
+      "animationsFrameDurationMs": {
+        "attack": 100,
+        "bored": 100,
+        "dead": 100,
+        "death": 100,
+        "hurt": 100,
+        "idle": 150,
+        "run": 100,
+        "walk": 100
+      }
+    }
+  ]
+}
