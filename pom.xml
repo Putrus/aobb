@@ -33,6 +33,12 @@
 
         <dependency>
             <groupId>com.codingame.gameengine</groupId>
+            <artifactId>module-tooltip</artifactId>
+            <version>${gamengine.version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>com.codingame.gameengine</groupId>
             <artifactId>runner</artifactId>
             <version>${gamengine.version}</version>
         </dependency>

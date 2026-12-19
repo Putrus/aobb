@@ -1,5 +1,6 @@
 package com.codingame.game;
 import java.util.List;
+import java.util.Random;
 
 import com.codingame.gameengine.core.AbstractPlayer.TimeoutException;
 import com.codingame.gameengine.core.AbstractReferee;
@@ -8,6 +9,7 @@ import com.codingame.gameengine.module.entities.GraphicEntityModule;
 import com.codingame.gameengine.module.entities.ScaleMode;
 import com.codingame.gameengine.module.entities.Sprite;
 import com.codingame.gameengine.module.toggle.ToggleModule;
+import com.codingame.gameengine.module.tooltip.TooltipModule;
 import com.google.inject.Inject;
 
 public class Referee extends AbstractReferee {
@@ -16,19 +18,34 @@ public class Referee extends AbstractReferee {
     @Inject private MultiplayerGameManager<Player> gameManager;
     @Inject private GraphicEntityModule graphicEntityModule;
     @Inject private ToggleModule toggleModule;
+    @Inject private TooltipModule tooltipModule;
+
+    private Random random;
 
     @Override
     public void init() {
-        // Initialize your game here.
+        random = new Random(gameManager.getSeed());
+
         for (int i = 0; i < gameManager.getPlayerCount(); ++i) {
             gameManager.getPlayer(i).sendInputLine("Init");
         }
         drawBackground();
+        // to add tooltip for image
+        //tooltipModule.setTooltipText(background, "tip");
     }
 
     @Override
     public void gameTurn(int turn) {
         addPhaseTooltip(turn);
+        Phase phase = getPhase(turn);
+        switch (phase) {
+            case HERO_HIRING:
+            case CREATURE_RECRUITMENT:
+
+                break;
+            case COMBAT:
+        }
+
         for (Player player : gameManager.getActivePlayers()) {
             player.sendInputLine("input");
             player.execute();
@@ -75,5 +92,9 @@ public class Referee extends AbstractReferee {
 
     private Phase getPhase(int turn) {
         return Phase.fromTurn(turn);
+    }
+
+    private void sendInputs(Player player) {
+
     }
 }

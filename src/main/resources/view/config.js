@@ -1,9 +1,11 @@
 import { GraphicEntityModule } from './entity-module/GraphicEntityModule.js';
 import { ToggleModule } from './toggle-module/ToggleModule.js';
+import { TooltipModule } from './tooltip-module/TooltipModule.js';
 
 export const modules = [
   GraphicEntityModule,
-  ToggleModule
+  ToggleModule,
+  TooltipModule
 ];
 
 // Initial state: default to 'THIN' so grid is visible on launch

@@ -2,9 +2,7 @@
 {
   "heroes": [
     {
-      "id": "adrian",
-      "name": "Adrian",
-      "level": 1,
+      "class": "knight",
       "attack": 3,
       "defense": 5,
       "damage": 2,
